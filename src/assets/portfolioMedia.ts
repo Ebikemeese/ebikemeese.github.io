@@ -1,3 +1,5 @@
+import mypic from "./images/my-pic.png";
+
 import esePortrait from "./images/ese-portrait.jpg";
 import eseGraduation from "./images/ese-graduation.jpg";
 
@@ -25,6 +27,7 @@ import convocationFirstClass from "./awards/convocation-first-class.jpg";
 import facultyLeadershipGroup from "./awards/faculty-leadership-group.jpg";
 
 export {
+  mypic,
   esePortrait,
   eseGraduation,
   teaching1,

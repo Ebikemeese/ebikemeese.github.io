@@ -111,9 +111,6 @@ const AwardCard = ({
                 </span>
               )}
             </div>
-            <span className="font-mono text-[11px] text-slate-600 dark:text-slate-300">
-              Verified State Bursary Credential
-            </span>
           </div>
         )}
 

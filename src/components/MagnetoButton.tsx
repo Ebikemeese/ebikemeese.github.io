@@ -34,11 +34,16 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
   const magnetoRef = useRef<HTMLButtonElement>(null);
   const iconRef = useRef<HTMLImageElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const { isDark } = useTheme();
 
   const isMonochrome =
     othertechs.isInvert ||
     MONOCHROME_ICON_NAMES.has(othertechs.name.toLowerCase());
+
+  useEffect(() => {
+    setImgError(false);
+  }, [othertechs.icon]);
 
   useEffect(() => {
     const magneto = magnetoRef.current;
@@ -111,6 +116,13 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
       : "brightness-0 opacity-85"
     : "";
 
+  const fallbackLabel = othertechs.name
+    .split(/[\s/&()-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+
   return (
     <div className="relative flex flex-col items-center group">
       <button
@@ -120,19 +132,22 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
         data-cursor="pointer"
         aria-label={othertechs.name}
       >
-        <img
-          ref={iconRef}
-          src={othertechs.icon}
-          alt={othertechs.name}
-          className={`w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform pointer-events-none ${iconFilterClass}`}
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            const fallbackColor = isDark ? "%23ffffff" : "%230f172a";
-            target.src = `https://api.iconify.design/simple-icons:${othertechs.name
-              .toLowerCase()
-              .replace(/[^a-z0-9]/g, "")}.svg?color=${fallbackColor}`;
-          }}
-        />
+        {imgError ? (
+          <span
+            ref={iconRef as React.RefObject<HTMLSpanElement>}
+            className="text-sm sm:text-base font-mono font-bold text-indigo-700 dark:text-cyan-300 pointer-events-none select-none"
+          >
+            {fallbackLabel}
+          </span>
+        ) : (
+          <img
+            ref={iconRef}
+            src={othertechs.icon}
+            alt={othertechs.name}
+            className={`w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform pointer-events-none ${iconFilterClass}`}
+            onError={() => setImgError(true)}
+          />
+        )}
       </button>
 
       {/* Tooltip on hover */}

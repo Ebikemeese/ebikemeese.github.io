@@ -64,8 +64,6 @@ import {
   django,
   clerk,
   gsap,
-  fullimg,
-
   //projects
   greatkart,
   blogify,
@@ -82,6 +80,45 @@ import {
   reactNativePhone,
   vapi,
 } from "../assets/tech";
+
+import {
+  viteIcon,
+  socketIoIcon,
+  expressIcon,
+  drfIcon,
+  appwriteIcon,
+  bootstrapIcon,
+  jqueryIcon,
+  postgresqlIcon,
+  sentryIcon,
+  supabaseIcon,
+  pythonIcon,
+  expoIcon,
+  shadcnIcon,
+  refineIcon,
+  daisyuiIcon,
+  framerIcon,
+  lenisIcon,
+  nativewindIcon,
+  fastifyIcon,
+  webrtcIcon,
+  daphneIcon,
+  elasticsearchIcon,
+  sqliteIcon,
+  prismaIcon,
+  redisIcon,
+  neonIcon,
+  drizzleIcon,
+  betterAuthIcon,
+  dockerIcon,
+  coderabbitIcon,
+  cloudinaryIcon,
+  celeryIcon,
+  javaIcon,
+  phpIcon,
+  mysqlIcon,
+  latexIcon,
+} from "../assets/tech/icons";
 
 import {
   teaching1,
@@ -106,6 +143,8 @@ import {
   convocationFirstClass,
   facultyLeadershipGroup,
 } from "../assets/portfolioMedia";
+
+import { mypic } from "../assets/portfolioMedia";
 
 export const services: Service[] = [
   {
@@ -164,11 +203,11 @@ export const technologies = [
 export const othertechs = [
   {
     name: "Vite",
-    icon: "https://api.iconify.design/logos:vitejs.svg",
+    icon: viteIcon,
   },
   {
     name: "Socket.io",
-    icon: "https://api.iconify.design/simple-icons:socketdotio.svg?color=%23ffffff",
+    icon: socketIoIcon,
   },
   {
     name: "Node JS",
@@ -176,7 +215,7 @@ export const othertechs = [
   },
   {
     name: "Express JS",
-    icon: "https://api.iconify.design/simple-icons:express.svg?color=%23ffffff",
+    icon: expressIcon,
   },
   {
     name: "MongoDB",
@@ -188,15 +227,15 @@ export const othertechs = [
   },
   {
     name: "Django REST Framework",
-    icon: "https://api.iconify.design/simple-icons:django.svg?color=%23ffffff",
+    icon: drfIcon,
   },
   {
     name: "Appwrite",
-    icon: "https://api.iconify.design/logos:appwrite-icon.svg",
+    icon: appwriteIcon,
   },
   {
     name: "Bootstrap",
-    icon: "https://api.iconify.design/logos:bootstrap.svg",
+    icon: bootstrapIcon,
   },
   {
     name: "Clerk",
@@ -208,23 +247,23 @@ export const othertechs = [
   },
   {
     name: "jQuery",
-    icon: "https://api.iconify.design/logos:jquery-icon.svg",
+    icon: jqueryIcon,
   },
   {
     name: "PostgreSQL",
-    icon: "https://api.iconify.design/logos:postgresql.svg",
+    icon: postgresqlIcon,
   },
   {
     name: "Sentry",
-    icon: "https://api.iconify.design/logos:sentry-icon.svg",
+    icon: sentryIcon,
   },
   {
     name: "Supabase",
-    icon: "https://api.iconify.design/logos:supabase-icon.svg",
+    icon: supabaseIcon,
   },
   {
     name: "Python",
-    icon: "https://api.iconify.design/logos:python.svg",
+    icon: pythonIcon,
   },
   {
     name: "React Native",
@@ -232,47 +271,47 @@ export const othertechs = [
   },
   {
     name: "Expo",
-    icon: "https://api.iconify.design/simple-icons:expo.svg?color=%23ffffff",
+    icon: expoIcon,
   },
   {
     name: "Shadcn/UI",
-    icon: "https://api.iconify.design/simple-icons:shadcnui.svg?color=%23ffffff",
+    icon: shadcnIcon,
   },
   {
     name: "Refine",
-    icon: "https://api.iconify.design/logos:refine.svg",
+    icon: refineIcon,
   },
   {
     name: "DaisyUI",
-    icon: "https://api.iconify.design/simple-icons:daisyui.svg?color=%235A0EF0",
+    icon: daisyuiIcon,
   },
   {
     name: "Aceternity UI",
-    icon: "https://api.iconify.design/simple-icons:framer.svg?color=%23ffffff",
+    icon: framerIcon,
   },
   {
     name: "Lenis",
-    icon: "https://api.iconify.design/simple-icons:npm.svg?color=%23cbacf9",
+    icon: lenisIcon,
   },
   {
     name: "Framer Motion",
-    icon: "https://api.iconify.design/simple-icons:framer.svg?color=%23ffffff",
+    icon: framerIcon,
   },
   {
     name: "NativeWind",
-    icon: "https://api.iconify.design/logos:tailwindcss-icon.svg",
+    icon: nativewindIcon,
   },
   {
     name: "Fastify",
-    icon: "https://api.iconify.design/simple-icons:fastify.svg?color=%23ffffff",
+    icon: fastifyIcon,
   },
   {
     name: "WebRTC",
-    icon: "https://api.iconify.design/logos:webrtc.svg",
+    icon: webrtcIcon,
   },
   {
     name: "WebSockets (Daphne)",
-    icon: "https://api.iconify.design/logos:django.svg",
+    icon: daphneIcon,
   },
   {
     name: "Vapi AI",
@@ -280,63 +319,63 @@ export const othertechs = [
   },
   {
     name: "Elasticsearch",
-    icon: "https://api.iconify.design/logos:elasticsearch.svg",
+    icon: elasticsearchIcon,
   },
   {
     name: "SQLite",
-    icon: "https://api.iconify.design/logos:sqlite.svg",
+    icon: sqliteIcon,
   },
   {
     name: "Prisma",
-    icon: "https://api.iconify.design/simple-icons:prisma.svg?color=%23ffffff",
+    icon: prismaIcon,
   },
   {
     name: "Redis",
-    icon: "https://api.iconify.design/logos:redis.svg",
+    icon: redisIcon,
   },
   {
     name: "NeonDB",
-    icon: "https://api.iconify.design/logos:neon.svg",
+    icon: neonIcon,
   },
   {
     name: "Drizzle",
-    icon: "https://api.iconify.design/simple-icons:drizzle.svg?color=%23C5F74F",
+    icon: drizzleIcon,
   },
   {
     name: "Better-Auth",
-    icon: "https://api.iconify.design/simple-icons:auth0.svg?color=%23ffffff",
+    icon: betterAuthIcon,
   },
   {
     name: "Docker",
-    icon: "https://api.iconify.design/logos:docker-icon.svg",
+    icon: dockerIcon,
   },
   {
     name: "CodeRabbit",
-    icon: "https://api.iconify.design/simple-icons:coderabbit.svg?color=%23ffffff",
+    icon: coderabbitIcon,
   },
   {
     name: "Cloudinary",
-    icon: "https://api.iconify.design/logos:cloudinary-icon.svg",
+    icon: cloudinaryIcon,
   },
   {
     name: "Celery",
-    icon: "https://api.iconify.design/simple-icons:celery.svg?color=%2337814D",
+    icon: celeryIcon,
   },
   {
     name: "Java",
-    icon: "https://api.iconify.design/logos:java.svg",
+    icon: javaIcon,
   },
   {
     name: "PHP",
-    icon: "https://api.iconify.design/logos:php.svg",
+    icon: phpIcon,
   },
   {
     name: "MySQL",
-    icon: "https://api.iconify.design/logos:mysql-icon.svg",
+    icon: mysqlIcon,
   },
   {
     name: "LaTeX",
-    icon: "https://api.iconify.design/simple-icons:latex.svg?color=%23008080",
+    icon: latexIcon,
   },
 ];
 
@@ -1003,7 +1042,7 @@ export const teachingGallery: TeachingGalleryItem[] = [
   },
   {
     id: "engineering-showcase",
-    image: fullimg,
+    image: mypic,
     title: "Production Full-Stack Systems",
     caption:
       "Architecting scalable React, TypeScript, Django & PostgreSQL platforms for remote and global teams.",
@@ -1080,7 +1119,7 @@ export const academicMilestones = [
     image: facultyLeadershipGroup,
     title: "With University & Departmental Leadership",
     caption:
-      "With the University Librarian (Dr. C. E. Otuza), Head of Department (Dr. Stanley Nwasuka), Project Supervisor, and SIWES Director.",
+      "With my Project Supervisor (Dr. Ijeoma E. Nwachukwu), University Librarian (Dr. C. E. Otuza), Head of Department (Dr. Stanley Nwasuka), and SIWES Director (Dr. Dominic N.).",
   },
 ];
 
@@ -1106,12 +1145,6 @@ export const awards: AwardItem[] = [
         alt: "Convocation stage moment as first First-Class Mathematics graduate",
       },
     ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1p7OuDUjzDULbl_n-6Csj48pcrAvFAuhA/view?usp=sharing",
-      },
-    ],
   },
   {
     id: "research-innovation-award",
@@ -1132,12 +1165,6 @@ export const awards: AwardItem[] = [
         image: receivingResearchInnovationAward,
         label: "Presentation",
         alt: "Receiving Dr. Evans Otuza's Research & Innovation Award from the University Librarian",
-      },
-    ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1DzVkUT24Rct6V-QARWgRoG5jwaSTQf13/view?usp=sharing",
       },
     ],
   },
@@ -1162,12 +1189,6 @@ export const awards: AwardItem[] = [
         alt: "RIGS Award envelope addressed to Ese Ebikeme from the University Librarian",
       },
     ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1mDWTv5c3J__rYJEbgNq53GPV3c9tvS6u/view?usp=sharing",
-      },
-    ],
   },
   {
     id: "faculty-deans-award",
@@ -1190,17 +1211,12 @@ export const awards: AwardItem[] = [
         alt: "Receiving the Faculty Deans Academic Program Prize",
       },
     ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1s63YEygo5WW_7x-E1w0qQ_1iLHL3NHy6/view?usp=sharing",
-      },
-    ],
   },
   {
     id: "overall-best-dept-award",
     title: "Overall Best Graduating Student — Dept. of Maths & CS",
-    issuer: "Department of Mathematics & Computer Science · Clifford University",
+    issuer:
+      "Department of Mathematics & Computer Science · Clifford University",
     date: "25 Oct 2026",
     category: "Academic Excellence",
     highlightBadge: "Overall Best · 4.68 CGPA",
@@ -1218,17 +1234,12 @@ export const awards: AwardItem[] = [
         alt: "Receiving the Overall Best Graduating Student departmental award",
       },
     ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1T0bvAz0x_1_rdcBmnyxyDaGf4GRcPp5k/view?usp=sharing",
-      },
-    ],
   },
   {
     id: "best-maths-award",
     title: "Best Graduating Student in Mathematics",
-    issuer: "Department of Mathematics & Computer Science · Clifford University",
+    issuer:
+      "Department of Mathematics & Computer Science · Clifford University",
     date: "25 Oct 2026",
     category: "Academic Excellence",
     highlightBadge: "Academic Excellence · 4.68",
@@ -1244,12 +1255,6 @@ export const awards: AwardItem[] = [
         image: receivingBestMathsAward,
         label: "Presentation",
         alt: "Receiving the Best Graduating Student in Mathematics Award",
-      },
-    ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1T0bvAz0x_1_rdcBmnyxyDaGf4GRcPp5k/view?usp=sharing",
       },
     ],
   },
@@ -1274,12 +1279,6 @@ export const awards: AwardItem[] = [
         alt: "Holding the Dr. (Mrs.) I.E. Nwachukwu Award alongside presenters",
       },
     ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1y4b6FFaxV_fevPvAe77YiXopFdsaC36I/view?usp=sharing",
-      },
-    ],
   },
   {
     id: "nacos-award",
@@ -1295,12 +1294,6 @@ export const awards: AwardItem[] = [
         image: nacosAward,
         label: "Certificate",
         alt: "NACOS Special Award of Service certificate",
-      },
-    ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/19BpSdNwAvkHXSywk_S8OTq6Ip30WduZd/view?usp=sharing",
       },
     ],
   },
@@ -1325,12 +1318,6 @@ export const awards: AwardItem[] = [
         alt: "Receiving the DESA Award of Recognition",
       },
     ],
-    links: [
-      {
-        label: "View Certificate",
-        url: "https://drive.google.com/file/d/1y4tnOBIcIqynfQP6Z6N2vN6bd5PmUFm-/view?usp=sharing",
-      },
-    ],
   },
   {
     id: "sdf-scholarship",
@@ -1341,13 +1328,7 @@ export const awards: AwardItem[] = [
     highlightBadge: "Full Tuition, Feeding & Housing",
     description:
       "Highly competitive, merit-and-need-based academic scholarship covering full tuition, feeding, and accommodation for the entire duration of the B.Sc. program at Clifford University, awarded after a rigorous evaluation of academic potential and leadership.",
-    media: [
-      {
-        image: facultyLeadershipGroup,
-        label: "Academic Journey",
-        alt: "Academic journey milestone with Clifford University leadership",
-      },
-    ],
+    media: [],
   },
   {
     id: "delta-ssas-bursary",
