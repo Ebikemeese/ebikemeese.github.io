@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDownRight, FileText, Github, Sparkles } from "lucide-react";
+import { ArrowDownRight, Github, Sparkles } from "lucide-react";
 import { styles } from "../styles";
 import MathHeroVisual from "./MathHeroVisual";
 

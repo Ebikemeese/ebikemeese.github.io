@@ -4,8 +4,6 @@ import {
   Award,
   BookOpen,
   Calendar,
-  ExternalLink,
-  FileText,
   GraduationCap,
   MapPin,
   Music,
