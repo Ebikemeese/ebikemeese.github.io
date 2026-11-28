@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import "../assets/css/magneto.css";
+import { useTheme } from "../context/ThemeContext";
 
 type OtherTech = {
   name: string;
@@ -12,27 +13,32 @@ interface MagnetoButtonProps {
   othertechs: OtherTech;
 }
 
+const MONOCHROME_ICON_NAMES = new Set([
+  "three js",
+  "three.js",
+  "socket.io",
+  "express js",
+  "django rest framework",
+  "shadcn/ui",
+  "lenis",
+  "fastify",
+  "aceternity ui",
+  "framer motion",
+  "prisma",
+  "expo",
+  "better-auth",
+  "coderabbit",
+]);
+
 const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
   const magnetoRef = useRef<HTMLButtonElement>(null);
   const iconRef = useRef<HTMLImageElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const { isDark } = useTheme();
 
-  // Auto-detect dark/black icons that need invert filter to be visible on dark background
-  const shouldInvert =
+  const isMonochrome =
     othertechs.isInvert ||
-    [
-      "three js",
-      "three.js",
-      "socket.io",
-      "shadcn/ui",
-      "lenis",
-      "fastify",
-      "aceternity ui",
-      "framer motion",
-      "prisma",
-      "expo",
-      "coderabbit",
-    ].includes(othertechs.name.toLowerCase());
+    MONOCHROME_ICON_NAMES.has(othertechs.name.toLowerCase());
 
   useEffect(() => {
     const magneto = magnetoRef.current;
@@ -40,8 +46,8 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
 
     if (!magneto || !magnetoIcon) return;
 
-    const magnetoStrength = 35;
-    const magnetoIconStrength = 65;
+    const magnetoStrength = 30;
+    const magnetoIconStrength = 52;
 
     const activateMagneto = (event: MouseEvent) => {
       const boundBox = magneto.getBoundingClientRect();
@@ -49,32 +55,32 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
       const newY = (event.clientY - boundBox.top) / magneto.offsetHeight - 0.5;
 
       gsap.to(magneto, {
-        duration: 0.6,
+        duration: 0.5,
         x: newX * magnetoStrength,
         y: newY * magnetoStrength,
-        scale: 1.05,
+        scale: 1.06,
         ease: "power3.out",
       });
 
       gsap.to(magnetoIcon, {
-        duration: 0.6,
+        duration: 0.5,
         x: newX * magnetoIconStrength,
         y: newY * magnetoIconStrength,
-        rotation: newX * 15,
+        rotation: newX * 14,
         ease: "power3.out",
       });
     };
 
     const resetMagneto = () => {
       gsap.to(magneto, {
-        duration: 0.8,
+        duration: 0.75,
         x: 0,
         y: 0,
         scale: 1,
         ease: "elastic.out(1, 0.4)",
       });
       gsap.to(magnetoIcon, {
-        duration: 0.8,
+        duration: 0.75,
         x: 0,
         y: 0,
         rotation: 0,
@@ -99,10 +105,17 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
     };
   }, []);
 
+  const iconFilterClass = isMonochrome
+    ? isDark
+      ? "brightness-0 invert"
+      : "brightness-0 opacity-85"
+    : "";
+
   return (
     <div className="relative flex flex-col items-center group">
       <button
-        className="magneto relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#151030] border border-purple/20 flex items-center justify-center shadow-lg hover:shadow-[0_0_25px_rgba(168,85,247,0.4)] transition-shadow duration-300"
+        type="button"
+        className="magneto relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/85 dark:bg-[#0f152c]/85 backdrop-blur-xl border border-slate-200/90 dark:border-purple-400/20 flex items-center justify-center shadow-md dark:shadow-[0_10px_28px_rgba(0,0,0,0.4)] hover:border-indigo-500/45 dark:hover:border-cyan-400/45 hover:shadow-[0_0_24px_rgba(79,70,229,0.22)] dark:hover:shadow-[0_0_26px_rgba(56,189,248,0.28)] transition-all duration-300"
         ref={magnetoRef}
         data-cursor="pointer"
         aria-label={othertechs.name}
@@ -111,21 +124,23 @@ const MagnetoButton: React.FC<MagnetoButtonProps> = ({ othertechs }) => {
           ref={iconRef}
           src={othertechs.icon}
           alt={othertechs.name}
-          className={`w-12 h-12 sm:w-14 sm:h-14 object-contain transition-transform pointer-events-none ${
-            shouldInvert ? "brightness-0 invert" : ""
-          }`}
+          className={`w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform pointer-events-none ${iconFilterClass}`}
           onError={(e) => {
-            // Fallback for broken images
             const target = e.target as HTMLImageElement;
-            target.src = `https://api.iconify.design/simple-icons:${othertechs.name.toLowerCase().replace(/[^a-z0-9]/g, "")}.svg?color=%23ffffff`;
+            const fallbackColor = isDark ? "%23ffffff" : "%230f172a";
+            target.src = `https://api.iconify.design/simple-icons:${othertechs.name
+              .toLowerCase()
+              .replace(/[^a-z0-9]/g, "")}.svg?color=${fallbackColor}`;
           }}
         />
       </button>
 
       {/* Tooltip on hover */}
       <span
-        className={`absolute -bottom-8 px-3 py-1 bg-[#100d25] text-purple text-xs font-semibold rounded-md border border-purple/30 whitespace-nowrap pointer-events-none transition-all duration-300 z-20 ${
-          isHovered ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-1 scale-95"
+        className={`absolute -bottom-8 px-2.5 py-1 bg-white/95 dark:bg-[#0e1326]/95 text-indigo-700 dark:text-cyan-300 text-[11px] font-mono font-semibold rounded-lg border border-slate-200 dark:border-purple-400/30 shadow-md whitespace-nowrap pointer-events-none transition-all duration-200 z-20 ${
+          isHovered
+            ? "opacity-100 translate-y-0 scale-100"
+            : "opacity-0 translate-y-1 scale-95"
         }`}
       >
         {othertechs.name}

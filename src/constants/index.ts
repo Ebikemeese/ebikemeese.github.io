@@ -1,4 +1,12 @@
-import type { Service, NavLink, Experience } from "./index.d";
+import type {
+  Service,
+  NavLink,
+  Experience,
+  TeachingGalleryItem,
+  AwardItem,
+  EducationInfo,
+  ResearchHighlight,
+} from "./index.d";
 
 export const navLinks: NavLink[] = [
   {
@@ -7,7 +15,19 @@ export const navLinks: NavLink[] = [
   },
   {
     id: "about",
-    title: "About Me",
+    title: "About",
+  },
+  {
+    id: "experience",
+    title: "Experience",
+  },
+  {
+    id: "education",
+    title: "Education",
+  },
+  {
+    id: "awards",
+    title: "Awards",
   },
   {
     id: "tech",
@@ -19,11 +39,7 @@ export const navLinks: NavLink[] = [
   },
   {
     id: "github-stats",
-    title: "GitHub & Activity",
-  },
-  {
-    id: "experience",
-    title: "Work Experience",
+    title: "GitHub",
   },
   {
     id: "contact",
@@ -48,6 +64,7 @@ import {
   django,
   clerk,
   gsap,
+  fullimg,
 
   //projects
   greatkart,
@@ -65,6 +82,30 @@ import {
   reactNativePhone,
   vapi,
 } from "../assets/tech";
+
+import {
+  teaching1,
+  teaching2,
+  teaching3,
+  dvcAward,
+  facultyDeanAward,
+  receivingFacultyDeanAward,
+  overallBestDeptAward,
+  receivingOverallBestDeptAward,
+  bestMathsAward,
+  receivingBestMathsAward,
+  nwachukwuAward,
+  receivingNwachukwuAward,
+  researchInnovationAward,
+  receivingResearchInnovationAward,
+  rigsAward,
+  receivingRigsAward,
+  nacosAward,
+  desaAward,
+  receivingDesaAward,
+  convocationFirstClass,
+  facultyLeadershipGroup,
+} from "../assets/portfolioMedia";
 
 export const services: Service[] = [
   {
@@ -281,9 +322,39 @@ export const othertechs = [
     name: "Celery",
     icon: "https://api.iconify.design/simple-icons:celery.svg?color=%2337814D",
   },
+  {
+    name: "Java",
+    icon: "https://api.iconify.design/logos:java.svg",
+  },
+  {
+    name: "PHP",
+    icon: "https://api.iconify.design/logos:php.svg",
+  },
+  {
+    name: "MySQL",
+    icon: "https://api.iconify.design/logos:mysql-icon.svg",
+  },
+  {
+    name: "LaTeX",
+    icon: "https://api.iconify.design/simple-icons:latex.svg?color=%23008080",
+  },
 ];
 
 export const experiences: Experience[] = [
+  {
+    title: "Software Development Instructor",
+    company: "Schoolville Tech Academy",
+    location: "Ughelli, Nigeria",
+    icon: web,
+    iconBg: "#1e1b4b",
+    date: "Aug 2026 - Present",
+    points: [
+      "Teaching and mentoring aspiring developers in full-stack web technologies (HTML, CSS, JavaScript, React, Git & Deployment).",
+      "Designing and delivering practical coding lessons, hands-on lab exercises, and real-world project assignments.",
+      "Guiding students through live code debugging, version control (Git), and systematic software problem-solving.",
+      "Evaluating student progress, grading coding projects, and providing structured technical feedback.",
+    ],
+  },
   {
     title: "Web Development",
     icon: reactjs,
@@ -295,8 +366,8 @@ export const experiences: Experience[] = [
       "Implemented modern UI patterns using shadcn/ui and Aceternity UI.",
       "Integrated frontend applications with REST APIs and authentication services.",
       "Added animations and interactive elements using Framer Motion and GSAP.",
-      "Ensured responsive layouts and consistent UI behaviour accross devices ans screen sizes.",
-      "Focused on clean component structure, perfomance, and reusability.",
+      "Ensured responsive layouts and consistent UI behaviour across devices and screen sizes.",
+      "Focused on clean component structure, performance, and reusability.",
     ],
   },
   {
@@ -308,10 +379,10 @@ export const experiences: Experience[] = [
       "Developed server-side logic using Python, Django, Django REST Framework, Node.js and Express.js.",
       "Implemented authentication and authorization systems using Clerk, Supabase and Appwrite.",
       "Built and maintained backend services supporting web applications.",
-      "Worked with relational databases including PostgreSQL and SQLite.",
+      "Worked with relational databases including PostgreSQL, MySQL and SQLite.",
       "Implemented real-time features using WebSockets (Daphne).",
       "Integrated multiple payment gateways including Stripe, Paystack, Flutterwave, and PayPal.",
-      "Monitored backend and Frontend system errors using Sentry.",
+      "Monitored backend and frontend system errors using Sentry.",
     ],
   },
   {
@@ -322,7 +393,7 @@ export const experiences: Experience[] = [
     points: [
       "Built complete web applications combining React frontends with Django-based backends.",
       "Delivered end-to-end features including UI, APIs, databases, authentication, and payments.",
-      "Developed Bank apps, Saas platforms, e-commerce systems, booking platforms, and real-time applications.",
+      "Developed banking apps, SaaS platforms, e-commerce systems, booking platforms, and real-time applications.",
       "Deployed applications using Render, GitHub Pages, and cloud-hosted PostgreSQL.",
       "Worked independently in fully remote environments, managing features from development to production.",
       "Focused on scalability, maintainability, and clean application architecture.",
@@ -902,6 +973,402 @@ const projects = [
     image: blogify,
     source_code_link: "https://ebikemeese.github.io/React-blog-app",
     catalog: "https://wa.me/p/25138632185779320/2348123208257",
+  },
+];
+
+export const teachingGallery: TeachingGalleryItem[] = [
+  {
+    id: "teaching-react-session",
+    image: teaching1,
+    title: "Live React & Component Architecture Session",
+    caption:
+      "Walking students through React components, JSX, and local dev server workflows at Schoolville Tech Academy.",
+    tag: "Schoolville Academy · Lecture",
+  },
+  {
+    id: "teaching-code-review",
+    image: teaching2,
+    title: "1-on-1 Debugging & Technical Mentorship",
+    caption:
+      "Hands-on laptop mentoring — helping aspiring developers trace bugs, structure logic, and build confidence.",
+    tag: "Mentorship · Code Review",
+  },
+  {
+    id: "teaching-curriculum",
+    image: teaching3,
+    title: "Full-Stack Web Development Track",
+    caption:
+      "Guiding cohorts across HTML, CSS, JavaScript, React, Git & GitHub, and production deployment.",
+    tag: "Curriculum · Lab Practice",
+  },
+  {
+    id: "engineering-showcase",
+    image: fullimg,
+    title: "Production Full-Stack Systems",
+    caption:
+      "Architecting scalable React, TypeScript, Django & PostgreSQL platforms for remote and global teams.",
+    tag: "Remote & Global · Systems",
+  },
+];
+
+export const educationInfo: EducationInfo = {
+  degree: "B.Sc. Mathematics",
+  honours: "First-Class Honours",
+  cgpa: "4.68 / 5.00",
+  eqfLevel: "EQF Level 6",
+  institution: "Clifford University",
+  location: "Ihie, Owerrinta, Abia State, Nigeria",
+  period: "Sep 2023 – Oct 2026",
+  milestone:
+    "First student in the Department of Mathematics at Clifford University to graduate with a First-Class Honours degree.",
+  competencies: [
+    {
+      title: "Core Mathematical Techniques",
+      detail:
+        "Breaking down complex problems, writing rigorous proofs, building quantitative models, and running statistical analysis.",
+    },
+    {
+      title: "Applied Sciences & Theory",
+      detail:
+        "Applying advanced calculus, linear algebra, probability theory, and differential equations to model real-world scenarios.",
+    },
+    {
+      title: "Technical Tools & Software",
+      detail:
+        "Writing computational logic in Python, Java, JavaScript, TypeScript, and PHP alongside Git, VS Code, and LaTeX.",
+    },
+    {
+      title: "Business & Contextual Knowledge",
+      detail:
+        "Applying quantitative analysis to financial markets, risk assessment, operations research, and data-driven decision making.",
+    },
+  ],
+  hobbies: [
+    "Reading",
+    "Coding",
+    "Cooking",
+    "Playing the Piano",
+    "Trying New Things",
+  ],
+};
+
+export const researchHighlight: ResearchHighlight = {
+  title:
+    "Mathematical Algorithms for Music Transcription: XML-based Data Structure and Tonic Sol-fa Representation",
+  period: "Jan 2026 – Jun 2026",
+  summary:
+    "Developed a formal mathematical framework for converting MusicXML sheet notation into tonic sol-fa representation using deterministic algorithms.",
+  methods: [
+    "Set theory, modular arithmetic, and cyclic group modeling for pitch-class algebra",
+    "Python MusicXML parser & structural analyzer for automated score extraction",
+    "Empirical validation across three hymn scores digitized via Optical Music Recognition (OMR)",
+  ],
+  recognition:
+    "Awarded Dr. Evans Otuza's Award on Research & Innovation (University Librarian's Award).",
+};
+
+export const academicMilestones = [
+  {
+    id: "convocation-first-class",
+    image: convocationFirstClass,
+    title: "Historic First-Class Convocation",
+    caption:
+      "Receiving recognition on stage as the first Mathematics student at Clifford University to graduate with First-Class Honours (4.68 CGPA).",
+  },
+  {
+    id: "faculty-leadership-group",
+    image: facultyLeadershipGroup,
+    title: "With University & Departmental Leadership",
+    caption:
+      "With the University Librarian (Dr. C. E. Otuza), Head of Department (Dr. Stanley Nwasuka), Project Supervisor, and SIWES Director.",
+  },
+];
+
+export const awards: AwardItem[] = [
+  {
+    id: "dvc-award",
+    title: "Deputy Vice Chancellor's Award",
+    issuer: "Clifford University · Faculty of Science",
+    date: "25 Oct 2026",
+    category: "Academic Excellence",
+    highlightBadge: "Best in Faculty · 4.68 CGPA",
+    description:
+      "Awarded to the graduating student with the overall highest CGPA across the entire Faculty of Science.",
+    media: [
+      {
+        image: dvcAward,
+        label: "Award Plaque",
+        alt: "Deputy Vice Chancellor's Award plaque for highest CGPA in Faculty of Science",
+      },
+      {
+        image: convocationFirstClass,
+        label: "Convocation Stage",
+        alt: "Convocation stage moment as first First-Class Mathematics graduate",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1p7OuDUjzDULbl_n-6Csj48pcrAvFAuhA/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "research-innovation-award",
+    title: "Dr. Evans Otuza's Award on Research & Innovation",
+    issuer: "Clifford University Library · University Librarian",
+    date: "25 Oct 2026",
+    category: "Research & Innovation",
+    highlightBadge: "Innovative Research",
+    description:
+      "University Librarian Award on Research & Innovation presented for strong scholarship in innovative research: Mathematical Algorithms for Music Transcription XML-based Data Structure and Tonic Sol-fa Representation.",
+    media: [
+      {
+        image: researchInnovationAward,
+        label: "Award Plaque",
+        alt: "Dr. Evans Otuza's Award on Research and Innovation plaque",
+      },
+      {
+        image: receivingResearchInnovationAward,
+        label: "Presentation",
+        alt: "Receiving Dr. Evans Otuza's Research & Innovation Award from the University Librarian",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1DzVkUT24Rct6V-QARWgRoG5jwaSTQf13/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "rigs-award",
+    title: "Research, Innovation & Good Study Habit (RIGS) Award",
+    issuer: "Clifford University Library",
+    date: "25 Oct 2026",
+    category: "Research & Innovation",
+    highlightBadge: "100,000 NGN Cash Prize",
+    description:
+      "University Library RIGS Award recognizing sustained research, innovation, and exemplary study habits across a minimum of four consecutive academic sessions.",
+    media: [
+      {
+        image: receivingRigsAward,
+        label: "Presentation",
+        alt: "Receiving the RIGS Award from the University Librarian Dr. C. E. Otuza",
+      },
+      {
+        image: rigsAward,
+        label: "Award Letter",
+        alt: "RIGS Award envelope addressed to Ese Ebikeme from the University Librarian",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1mDWTv5c3J__rYJEbgNq53GPV3c9tvS6u/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "faculty-deans-award",
+    title: "Faculty Deans Academic Program Prizes Award",
+    issuer: "Clifford University · Faculty of Science",
+    date: "25 Oct 2026",
+    category: "Academic Excellence",
+    highlightBadge: "Highest CGPA · 4.68",
+    description:
+      "Awarded to the graduating student with the highest CGPA (minimum 4.0) in the Department of Mathematics and Computer Science — Mathematics Program.",
+    media: [
+      {
+        image: facultyDeanAward,
+        label: "Award Plaque",
+        alt: "Faculty Deans Academic Program Prizes plaque for Mathematics",
+      },
+      {
+        image: receivingFacultyDeanAward,
+        label: "Presentation",
+        alt: "Receiving the Faculty Deans Academic Program Prize",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1s63YEygo5WW_7x-E1w0qQ_1iLHL3NHy6/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "overall-best-dept-award",
+    title: "Overall Best Graduating Student — Dept. of Maths & CS",
+    issuer: "Department of Mathematics & Computer Science · Clifford University",
+    date: "25 Oct 2026",
+    category: "Academic Excellence",
+    highlightBadge: "Overall Best · 4.68 CGPA",
+    description:
+      "Award of recognition as the Overall Best Graduating Student from the Department of Mathematics and Computer Science with a CGPA of 4.68.",
+    media: [
+      {
+        image: overallBestDeptAward,
+        label: "Award Plaque",
+        alt: "Overall Best Graduating Student in Department of Mathematics and Computer Science plaque",
+      },
+      {
+        image: receivingOverallBestDeptAward,
+        label: "Presentation",
+        alt: "Receiving the Overall Best Graduating Student departmental award",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1T0bvAz0x_1_rdcBmnyxyDaGf4GRcPp5k/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "best-maths-award",
+    title: "Best Graduating Student in Mathematics",
+    issuer: "Department of Mathematics & Computer Science · Clifford University",
+    date: "25 Oct 2026",
+    category: "Academic Excellence",
+    highlightBadge: "Academic Excellence · 4.68",
+    description:
+      "Award of Academic Excellence recognizing the Best Graduating Student in Mathematics with a CGPA of 4.68.",
+    media: [
+      {
+        image: bestMathsAward,
+        label: "Award Plaque",
+        alt: "Best Graduating Student in Mathematics Award plaque",
+      },
+      {
+        image: receivingBestMathsAward,
+        label: "Presentation",
+        alt: "Receiving the Best Graduating Student in Mathematics Award",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1T0bvAz0x_1_rdcBmnyxyDaGf4GRcPp5k/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "nwachukwu-award",
+    title: "Dr. (Mrs.) I.E. Nwachukwu Award of Excellence",
+    issuer: "Clifford University · Mathematics",
+    date: "25 Oct 2026",
+    category: "Academic Excellence",
+    highlightBadge: "Top Mathematics Performance",
+    description:
+      "Award of Excellence presented to the graduating student with the highest academic performance in Mathematics.",
+    media: [
+      {
+        image: nwachukwuAward,
+        label: "Award Plaque",
+        alt: "Dr. (Mrs.) I.E. Nwachukwu Award of Excellence plaque",
+      },
+      {
+        image: receivingNwachukwuAward,
+        label: "With Presenters",
+        alt: "Holding the Dr. (Mrs.) I.E. Nwachukwu Award alongside presenters",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1y4b6FFaxV_fevPvAe77YiXopFdsaC36I/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "nacos-award",
+    title: "NACOS Special Award of Service",
+    issuer: "Nigeria Association of Computing Students (NACOS)",
+    date: "03 Apr 2025",
+    category: "Leadership & Service",
+    highlightBadge: "Executive Council",
+    description:
+      "Special Award of Service in recognition of dedication, leadership, and invaluable service as a member of the NACOS Executive Council.",
+    media: [
+      {
+        image: nacosAward,
+        label: "Certificate",
+        alt: "NACOS Special Award of Service certificate",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/19BpSdNwAvkHXSywk_S8OTq6Ip30WduZd/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "desa-award",
+    title: "Delta & Edo Students Association (DESA) Award",
+    issuer: "DESA · Clifford University Chapter",
+    date: "25 Oct 2026",
+    category: "Leadership & Service",
+    highlightBadge: "Recognition & Service",
+    description:
+      "Award of Recognition and Appreciation celebrating a successful academic journey and dedicated service to the Delta and Edo Students Association, Clifford University Chapter.",
+    media: [
+      {
+        image: desaAward,
+        label: "Award Plaque",
+        alt: "Delta and Edo Students Association Award of Recognition plaque",
+      },
+      {
+        image: receivingDesaAward,
+        label: "Presentation",
+        alt: "Receiving the DESA Award of Recognition",
+      },
+    ],
+    links: [
+      {
+        label: "View Certificate",
+        url: "https://drive.google.com/file/d/1y4tnOBIcIqynfQP6Z6N2vN6bd5PmUFm-/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    id: "sdf-scholarship",
+    title: "Undergraduate Scholarship Award",
+    issuer: "Springtime Development Foundation (SDF), Nigeria",
+    date: "17 Sep 2022",
+    category: "Scholarships & Grants",
+    highlightBadge: "Full Tuition, Feeding & Housing",
+    description:
+      "Highly competitive, merit-and-need-based academic scholarship covering full tuition, feeding, and accommodation for the entire duration of the B.Sc. program at Clifford University, awarded after a rigorous evaluation of academic potential and leadership.",
+    media: [
+      {
+        image: facultyLeadershipGroup,
+        label: "Academic Journey",
+        alt: "Academic journey milestone with Clifford University leadership",
+      },
+    ],
+  },
+  {
+    id: "delta-ssas-bursary",
+    title: "Delta State Government SSAS Bursary Award",
+    issuer: "Delta State Bursary and Scholarship Board",
+    date: "07 Apr 2026",
+    category: "Scholarships & Grants",
+    highlightBadge: "Awarded Twice · 19,500 NGN",
+    description:
+      "Students' Special Assistance Scheme (SSAS) Bursary awarded twice (19,500 NGN) for academic merit and compliance with state undergraduate performance standards during studies at Clifford University.",
+    media: [],
+    links: [
+      {
+        label: "Document 1",
+        url: "https://drive.google.com/file/d/1jrQlunwCL4EO4vaRQG_z0DwRt_APpH6e/view?usp=sharing",
+      },
+      {
+        label: "Document 2",
+        url: "https://drive.google.com/file/d/17NK5DnGSkELKJfSpwDIb8YAkZSCPGta9/view?usp=sharing",
+      },
+    ],
   },
 ];
 

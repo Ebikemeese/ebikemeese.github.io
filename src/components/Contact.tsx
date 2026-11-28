@@ -1,37 +1,11 @@
 import { styles } from "@/styles";
-import { useEffect, useRef, lazy, Suspense } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { lazy, Suspense, useMemo } from "react";
+import { motion } from "framer-motion";
 import { footergrid } from "@/assets/tech";
-
 import StarsCanvas from "./canvas/StarsCanvas";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useTheme } from "../context/ThemeContext";
 
 const World = lazy(() => import("./ui/Globe").then((m) => ({ default: m.World })));
-
-const globeConfig = {
-  pointSize: 4,
-  globeColor: "#062056",
-  showAtmosphere: true,
-  atmosphereColor: "#FFFFFF",
-  atmosphereAltitude: 0.1,
-  emissive: "#062056",
-  emissiveIntensity: 0.1,
-  shininess: 0.9,
-  polygonColor: "rgba(255,255,255,0.7)",
-  ambientLight: "#38bdf8",
-  directionalLeftLight: "#ffffff",
-  directionalTopLight: "#ffffff",
-  pointLight: "#ffffff",
-  arcTime: 1000,
-  arcLength: 0.9,
-  rings: 1,
-  maxRings: 3,
-  initialPosition: { lat: 22.3193, lng: 114.1694 },
-  autoRotate: true,
-  autoRotateSpeed: 2.5,
-};
 
 const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
 const sampleArcs = [
@@ -83,117 +57,103 @@ const sampleArcs = [
 ];
 
 const Contact = () => {
-  const subTextRef = useRef<HTMLParagraphElement>(null);
-  const headTextRef = useRef<HTMLHeadingElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const { isDark } = useTheme();
   const currentYear = new Date().getFullYear();
 
-  useEffect(() => {
-    if (subTextRef.current) {
-      gsap.fromTo(
-        subTextRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: subTextRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }
-
-    if (headTextRef.current) {
-      gsap.fromTo(
-        headTextRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          delay: 0.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headTextRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }
-
-    if (imageRef.current) {
-      gsap.fromTo(
-        imageRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: imageRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }
-  }, []);
+  const globeConfig = useMemo(
+    () => ({
+      pointSize: 4,
+      globeColor: isDark ? "#062056" : "#1e3a8a",
+      showAtmosphere: true,
+      atmosphereColor: isDark ? "#ffffff" : "#818cf8",
+      atmosphereAltitude: 0.1,
+      emissive: isDark ? "#062056" : "#312e81",
+      emissiveIntensity: isDark ? 0.1 : 0.18,
+      shininess: 0.9,
+      polygonColor: isDark
+        ? "rgba(255,255,255,0.72)"
+        : "rgba(224,231,255,0.85)",
+      ambientLight: "#38bdf8",
+      directionalLeftLight: "#ffffff",
+      directionalTopLight: "#ffffff",
+      pointLight: "#ffffff",
+      arcTime: 1000,
+      arcLength: 0.9,
+      rings: 1,
+      maxRings: 3,
+      initialPosition: { lat: 22.3193, lng: 114.1694 },
+      autoRotate: true,
+      autoRotateSpeed: 2.2,
+    }),
+    [isDark]
+  );
 
   return (
-    <div id="contact" className="bg-[#252838] px-4 py-20 relative overflow-hidden min-h-screen flex flex-col justify-between">
+    <section
+      id="contact"
+      className="px-4 sm:px-6 py-20 relative overflow-hidden min-h-[85vh] flex flex-col justify-between border-t border-slate-200/70 dark:border-purple-400/10"
+    >
       {/* Background 3D Cursor-Interactive Starfield */}
       <StarsCanvas />
 
-      {/* Background grid */}
+      {/* Subtle footer grid */}
       <div className="absolute left-0 -bottom-1 w-full h-full pointer-events-none">
         <img
           src={footergrid}
           alt="grid"
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-15 dark:opacity-25 invert dark:invert-0"
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-between flex-grow text-white">
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-between flex-grow">
         {/* Section Heading */}
-        <div className="text-center">
-          <p className={styles.sectionSubText}>Let's get in touch</p>
-          <h2 className={styles.sectionHeadText}>Contact.</h2>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="text-center"
+        >
+          <p className={styles.sectionSubText}>Let&apos;s get in touch</p>
+          <h2 className={`${styles.sectionHeadText} mt-2`}>Contact.</h2>
+        </motion.div>
 
-        {/* Layout Container: On mobile (flex-col) Globe comes first, Contact text comes next. On desktop (lg:flex-row) Contact is left, Globe is right */}
+        {/* Main Contact Grid */}
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 my-auto py-8">
-          
-          {/* Globe Container - Direct 3D Canvas Without Card Background */}
+          {/* Interactive 3D Globe */}
           <div className="order-1 lg:order-2 w-full lg:w-1/2 h-[320px] sm:h-[400px] lg:h-[450px] relative flex items-center justify-center overflow-hidden">
             <Suspense fallback={null}>
               <World data={sampleArcs} globeConfig={globeConfig} />
             </Suspense>
           </div>
 
-          {/* Original Contact Info Section - Second on mobile (order-2), Left on desktop (lg:order-1) */}
-          <div className="order-2 lg:order-1 w-full lg:w-1/2 text-center">
-            <h1 ref={headTextRef} className="heading text-2xl md:text-3xl lg:text-4xl font-bold leading-tight">
-              Ready to take your <span className="text-purple">digital presence</span> to the next level
-            </h1>
+          {/* Contact Info Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="order-2 lg:order-1 w-full lg:w-1/2 text-center lg:text-left glass-panel rounded-3xl p-7 sm:p-10"
+          >
+            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-slate-900 dark:text-white">
+              Ready to build something{" "}
+              <span className="math-gradient-text">rigorous &amp; remarkable</span>
+              ?
+            </h3>
 
-            <p ref={subTextRef} className="text-white-200 md:mt-10 my-5 w-[90%] sm:w-[80%] mx-auto">
-              Reach out to me today and let's discuss how I can help you achieve your goals.
+            <p className="text-slate-600 dark:text-slate-300 mt-4 text-sm sm:text-base leading-relaxed">
+              Reach out to me today and let&apos;s discuss how mathematical
+              clarity and full-stack engineering can bring your product to life.
             </p>
 
-            {/* Original Social Links */}
-            <div ref={imageRef} className="social-links mt-6">
-              <ul className="flex list-none gap-4 justify-center flex-wrap">
+            {/* Social Links */}
+            <div className="mt-7">
+              <ul className="flex list-none gap-3.5 justify-center lg:justify-start flex-wrap">
                 {/* Email */}
                 <li>
                   <a
                     href="mailto:ebikemeese@gmail.com"
-                    className="btn btn-outline-light flex items-center justify-center w-12 h-12 rounded-full border border-white hover:bg-purple transition"
+                    className="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-purple-400/25 text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-purple-500 dark:hover:border-purple-500 transition-all shadow-sm"
                     aria-label="Email"
                     data-cursor="pointer"
                   >
@@ -206,11 +166,11 @@ const Contact = () => {
                   </a>
                 </li>
 
-                {/* Phone 1 */}
+                {/* Phone */}
                 <li>
                   <a
                     href="tel:+2348123208257"
-                    className="btn btn-outline-light flex items-center justify-center w-12 h-12 rounded-full border border-white hover:bg-purple transition"
+                    className="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-purple-400/25 text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-cyan-500 dark:hover:border-cyan-500 transition-all shadow-sm"
                     aria-label="Call +2348123208257"
                     data-cursor="pointer"
                   >
@@ -229,7 +189,7 @@ const Contact = () => {
                     href="https://wa.me/2348123208257"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline-light flex items-center justify-center w-12 h-12 rounded-full border border-white hover:bg-green-500 transition"
+                    className="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-purple-400/25 text-slate-700 dark:text-slate-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all shadow-sm"
                     aria-label="WhatsApp"
                     data-cursor="pointer"
                   >
@@ -248,7 +208,7 @@ const Contact = () => {
                     href="https://github.com/Ebikemeese"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline-light flex items-center justify-center w-12 h-12 rounded-full border border-white hover:bg-gray-700 transition"
+                    className="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-purple-400/25 text-slate-700 dark:text-slate-200 hover:bg-slate-900 hover:text-white hover:border-slate-900 dark:hover:bg-white dark:hover:text-slate-900 transition-all shadow-sm"
                     aria-label="GitHub"
                     data-cursor="pointer"
                   >
@@ -262,15 +222,18 @@ const Contact = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Footer */}
-        <footer className="pt-8 text-center text-sm text-gray-400">
-          © {currentYear} Ebikeme Ese. All Rights Reserved.
+        <footer className="pt-8 border-t border-slate-200/70 dark:border-white/10 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>© {currentYear} Ebikeme Ese. All Rights Reserved.</span>
+          <span className="font-mono text-xs text-indigo-600 dark:text-cyan-400">
+            ∑ Mathematician &amp; Full-Stack Engineer · Press T to toggle theme
+          </span>
         </footer>
       </div>
-    </div>
+    </section>
   );
 };
 

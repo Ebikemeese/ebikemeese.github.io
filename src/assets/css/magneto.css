@@ -1,52 +1,34 @@
-#debugger {
-  display: none;
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background-color: black;
-  color: white;
-  padding: 2rem;
-  width: 20rem;
-}
-
 .magneto {
   position: relative;
-  width: 7rem;
-  height: 7rem;
   border-radius: 50%;
-  border: none;
-  background-color: black;
-  color: white;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden; /* important so pseudo-element stays inside */
+  overflow: hidden;
 }
 
-/* background overlay */
+/* Smooth hover sweep overlay */
 .magneto::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: -100%; /* start hidden to the left */
-  width: 100%;
-  height: 100%;
-  background-color: #4f46e5; /* your hover color */
-  transition: left 0.4s ease;
-  z-index: 0; /* behind content */
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(6, 182, 212, 0.2));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
   border-radius: 50%;
 }
 
-.magneto:hover::before {
-  left: 0; /* slide in */
+.dark .magneto::before {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(56, 189, 248, 0.24));
 }
 
-/* ensure icon stays above background */
+.magneto:hover::before {
+  transform: translateX(0);
+}
+
 .magneto img {
   position: relative;
   z-index: 1;
-  width: 4rem;
-  height: 4rem;
 }
-

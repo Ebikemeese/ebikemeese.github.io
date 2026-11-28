@@ -2,11 +2,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { styles } from "../styles";
 import { projects } from "../constants";
 import { IoIosSend } from "react-icons/io";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useState } from "react";
+import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 
 interface Tag {
   name: string;
@@ -24,23 +21,23 @@ interface ProjectCardProps {
 }
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.9 },
+  hidden: { opacity: 0, y: 36, scale: 0.96 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      duration: 0.5,
-      delay: i * 0.1,
+      duration: 0.45,
+      delay: i * 0.08,
       ease: [0.25, 1, 0.5, 1] as const,
     },
   }),
   exit: {
     opacity: 0,
-    y: 30,
-    scale: 0.95,
+    y: 20,
+    scale: 0.96,
     transition: {
-      duration: 0.3,
+      duration: 0.25,
       ease: "easeIn" as const,
     },
   },
@@ -56,135 +53,117 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   catalog,
 }) => {
   return (
-    <motion.div
+    <motion.article
       layout
       variants={cardVariants}
       initial="hidden"
       animate="visible"
       exit="exit"
       custom={index % 3}
-      className="project-card"
+      whileHover={{ y: -6 }}
+      className="project-card glass-panel p-5 rounded-3xl flex flex-col justify-between transition-all duration-300 hover:border-indigo-500/40 dark:hover:border-cyan-400/35 group"
     >
-      <div className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full shadow-card hover:shadow-purple/20 transition-all duration-300">
-        <div className="relative w-full h-[230px]">
+      <div>
+        <div className="relative w-full h-[215px] rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#070b18] border border-slate-200/70 dark:border-white/10">
           <img
             src={image}
             alt={name}
-            className="w-full h-full object-cover rounded-2xl"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
           />
 
-          <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
+          <div className="absolute top-3 right-3 flex items-center gap-2">
             <a
               href={source_code_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-black border text-white w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform"
+              aria-label={`Open ${name}`}
+              data-cursor="pointer"
+              className="w-10 h-10 rounded-full bg-white/90 dark:bg-[#0b1022]/90 border border-slate-200 dark:border-purple-400/30 text-slate-900 dark:text-white flex justify-center items-center shadow-md hover:scale-110 hover:text-indigo-600 dark:hover:text-cyan-400 transition-all"
             >
-              <IoIosSend className="w-1/2 h-1/2 object-contain" />
+              <IoIosSend className="w-5 h-5" />
             </a>
           </div>
         </div>
 
         <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
-          <p className="text-secondary text-[14px] mt-1">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-display text-slate-900 dark:text-white font-bold text-xl sm:text-2xl">
+              {name}
+            </h3>
+            <span className="font-mono text-[11px] text-indigo-600 dark:text-cyan-400 font-semibold">
+              #{String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+
+          <p className="mt-2.5 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            {description}
+          </p>
+
+          <p className="mt-3 text-xs">
             <a
               href={catalog}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white underline hover:text-purple transition-colors"
+              data-cursor="pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-indigo-600 dark:text-cyan-400 hover:underline"
             >
-              Read more on my WhatsApp catalog.
+              Read more on my WhatsApp catalog
+              <ExternalLink className="w-3 h-3" />
             </a>
           </p>
         </div>
 
         {["Greatkart", "Autospace"].includes(name) && (
-          <p className="mt-2 pink-text-gradient text-[14px]">
-            Note: Due to Render's free hosting plan, this website may take 30
-            seconds or more to load.
+          <p className="mt-2.5 pink-text-gradient text-xs font-medium">
+            Note: Due to Render&apos;s free hosting plan, this website may take
+            30 seconds or more to wake up.
           </p>
         )}
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <p key={tag.name} className={`text-[14px] ${tag.color}`}>
-              #{tag.name}
-            </p>
-          ))}
-        </div>
       </div>
-    </motion.div>
+
+      <div className="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap gap-1.5">
+        {tags.map((tag) => (
+          <span
+            key={tag.name}
+            className={`text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-white/5 ${tag.color}`}
+          >
+            #{tag.name}
+          </span>
+        ))}
+      </div>
+    </motion.article>
   );
 };
 
 const Works = () => {
-  const subTextRef = useRef<HTMLParagraphElement>(null);
-  const headTextRef = useRef<HTMLHeadingElement>(null);
-
-  // 👇 state to control how many projects are shown
   const [showAll, setShowAll] = useState(false);
-
-  useEffect(() => {
-    if (subTextRef.current) {
-      gsap.fromTo(
-        subTextRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: subTextRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        },
-      );
-    }
-
-    if (headTextRef.current) {
-      gsap.fromTo(
-        headTextRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          delay: 0.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headTextRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        },
-      );
-    }
-  }, []);
-
   const visibleProjects = showAll ? projects : projects.slice(0, 3);
 
   return (
-    <div
-      className="px-4 py-20 w-full max-w-7xl mx-auto overflow-x-hidden"
+    <section
       id="projects"
+      className="relative px-4 sm:px-6 py-20 sm:py-24 w-full max-w-7xl mx-auto overflow-hidden border-t border-slate-200/70 dark:border-purple-400/10"
     >
-      <div className="text-center">
-        <p ref={subTextRef} className={styles.sectionSubText}>
-          My work
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55 }}
+        className="text-center"
+      >
+        <p className={styles.sectionSubText}>Selected Engineering Work</p>
+        <h2 className={`${styles.sectionHeadText} mt-2`}>Projects.</h2>
+        <p className="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+          Full-stack platforms, real-time systems, and interactive 3D web
+          experiences built from first principles.
         </p>
-        <h2 ref={headTextRef} className={styles.sectionHeadText}>
-          Projects.
-        </h2>
-      </div>
+      </motion.div>
 
-      {/* Animated Projects Grid with Layout transitions */}
+      {/* Animated Projects Grid */}
       <motion.div
         layout
-        className="mt-20 flex flex-wrap gap-7 items-center justify-center min-h-[400px]"
+        className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
       >
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, index) => (
@@ -193,16 +172,28 @@ const Works = () => {
         </AnimatePresence>
       </motion.div>
 
-      {/* 👇 View More / View Less button */}
-      <div className="mt-10 flex justify-center">
+      {/* View More / View Less button */}
+      <div className="mt-12 flex justify-center">
         <button
-          onClick={() => setShowAll(!showAll)}
-          className="px-6 py-2 bg-tertiary text-white rounded-lg hover:bg-blue-700 transition"
+          type="button"
+          onClick={() => setShowAll((prev) => !prev)}
+          data-cursor="pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl glass-panel text-slate-800 dark:text-white font-semibold text-sm hover:border-indigo-500/45 dark:hover:border-cyan-400/45 hover:-translate-y-0.5 transition-all cursor-pointer"
         >
-          {showAll ? "View Less" : "View More"}
+          {showAll ? (
+            <>
+              Show Fewer Projects
+              <ChevronUp className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
+            </>
+          ) : (
+            <>
+              View All Projects ({projects.length})
+              <ChevronDown className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
+            </>
+          )}
         </button>
       </div>
-    </div>
+    </section>
   );
 };
 
