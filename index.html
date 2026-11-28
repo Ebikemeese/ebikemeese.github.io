@@ -1,9 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ebikeme Ese ● Full-Stack Developer</title>
+    <meta name="theme-color" content="#070913" />
+    <title>Ebikeme Ese ● Mathematician &amp; Full-Stack Software Developer</title>
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ebikeme-portfolio-theme");
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+          document.documentElement.classList.remove("light", "dark");
+          document.documentElement.classList.add(theme);
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.png" type="image/png" />
@@ -11,17 +37,20 @@
     <!-- Meta Description -->
     <meta
       name="description"
-      content="I'm a skilled full-stack developer with experience in Python, TypeScript and JavaScript, and expertise in frameworks like React.js, Django, Django REST Framework, Node.js, Express.js and Three.js"
+      content="Ebikeme Ese — Mathematician & Full-Stack Software Developer specializing in Python, TypeScript, React, Django, Node.js, Three.js, and analytical software architecture."
     />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Ebikeme Ese Portfolio" />
-    <meta property="og:title" content="Ebikeme Ese ● Full-Stack Developer" />
+    <meta
+      property="og:title"
+      content="Ebikeme Ese ● Mathematician &amp; Full-Stack Software Developer"
+    />
     <meta
       property="og:description"
-      content="I'm a skilled full-stack developer with experience in Python, TypeScript and JavaScript, and expertise in frameworks like React.js, Django, Django REST Framework, Node.js, Express.js and Three.js"
+      content="Mathematician & Full-Stack Software Developer building scalable web systems, real-time architectures, and interactive 3D experiences."
     />
     <meta property="og:url" content="https://ebikemeese.github.io" />
     <meta
@@ -34,20 +63,23 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ebikeme Ese ● Full-Stack Developer" />
+    <meta
+      name="twitter:title"
+      content="Ebikeme Ese ● Mathematician &amp; Full-Stack Software Developer"
+    />
     <meta
       name="twitter:description"
-      content="I'm a skilled full-stack developer with experience in Python, TypeScript and JavaScript, and expertise in frameworks like React.js, Django, Django REST Framework, Node.js, Express.js and Three.js"
+      content="Mathematician & Full-Stack Software Developer building scalable web systems, real-time architectures, and interactive 3D experiences."
     />
     <meta
       name="twitter:image"
       content="https://ebikemeese.github.io/og-image.png"
     />
     <meta name="twitter:image:alt" content="Ebikeme Ese Portfolio Preview" />
-    <script type="module" crossorigin src="/assets/index-C3YeBfke.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DvHowrVG.css">
+    <script type="module" crossorigin src="/assets/index-PqFf_x1e.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ByrbF2Rz.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
