@@ -23,7 +23,7 @@ const Loader = () => {
           setHidden(true);
         },
       });
-    }, 850);
+    }, 4000);
 
     return () => clearTimeout(timer);
   }, []);

@@ -37,10 +37,10 @@ function App() {
         gsap.fromTo(
           pageRef.current,
           { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" }
+          { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" },
         );
       }
-    }, 850); // synchronized with Loader exit
+    }, 4000); // synchronized with Loader exit
 
     return () => clearTimeout(timer);
   }, []);
@@ -85,4 +85,3 @@ function App() {
 }
 
 export default App;
-
