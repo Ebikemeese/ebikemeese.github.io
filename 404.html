@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070913" />
-    <title>Ebikeme Ese ● Mathematician &amp; Full-Stack Software Developer</title>
+    <title>
+      Ebikeme Ese ● Mathematician &amp; Full-Stack Software Developer
+    </title>
 
     <!-- Prevent theme flash before React mounts -->
     <script>
@@ -14,7 +16,12 @@
           var prefersLight =
             window.matchMedia &&
             window.matchMedia("(prefers-color-scheme: light)").matches;
-          var theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : prefersLight
+                ? "light"
+                : "dark";
           document.documentElement.classList.remove("light", "dark");
           document.documentElement.classList.add(theme);
           document.documentElement.setAttribute("data-theme", theme);
@@ -58,8 +65,8 @@
       content="https://ebikemeese.github.io/og-image.png"
     />
     <meta property="og:image:alt" content="Ebikeme Ese Portfolio Preview" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1196" />
+    <meta property="og:image:height" content="629" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
